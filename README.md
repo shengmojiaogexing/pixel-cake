@@ -71,17 +71,25 @@ pixel-cake/
 
 ## 🔧 开发模式
 
-```bash
-# 后端（热重载）
-cd backend
-pip install -r requirements.txt
-python main.py
+从仓库根目录分别打开两个终端。先启动后端，再启动前端；开发服务仅监听本机。
 
-# 前端（热重载）
+**终端 1：后端（端口 8765）**
+
+```powershell
+cd backend
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8765 --reload
+```
+
+**终端 2：前端（默认端口 5173）**
+
+```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
+
+打开 Vite 在终端打印的地址（默认 `http://localhost:5173`）。Vite 会把 `/api` 请求转发到本机的 8765 端口。前端构建可通过同一终端中的 `npm run build` 检查。
 
 ## ⚙️ 模型说明
 
